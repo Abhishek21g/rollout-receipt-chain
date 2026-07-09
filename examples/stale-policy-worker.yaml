@@ -1,0 +1,26 @@
+run:
+  name: intellect-2-stale-policy
+policy:
+  trainer_policy_version: 1200
+  trainer_policy_hash: "sha256:honest-policy-v1200"
+training:
+  max_off_policy_lag: 8
+  async_policy_lag: 2
+loss:
+  importance_ratio_max: 20.0
+rollouts:
+  - rollout_id: r-stale-001
+    worker_id: worker-lagos-12
+    policy_version_claimed: 1180
+    policy_hash_claimed: "sha256:stale-policy-v1180"
+    policy_hash_evidence: "sha256:stale-policy-v1180"
+    toploc_attestation: "toploc:consistent-v1180"
+    tokens:
+      - token_id: 201
+        trainer_logprob: -0.5
+        rollout_logprob: -3.0
+        in_loss_mask: true
+      - token_id: 202
+        trainer_logprob: -1.0
+        rollout_logprob: -4.5
+        in_loss_mask: true

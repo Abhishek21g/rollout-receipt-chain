@@ -1,0 +1,22 @@
+run:
+  name: intellect-2-malicious-claim
+policy:
+  trainer_policy_version: 1200
+  trainer_policy_hash: "sha256:honest-policy-v1200"
+training:
+  max_off_policy_lag: 8
+  async_policy_lag: 2
+loss:
+  importance_ratio_max: null
+rollouts:
+  - rollout_id: r-malicious-001
+    worker_id: worker-unknown-99
+    policy_version_claimed: 1200
+    policy_hash_claimed: "sha256:honest-policy-v1200"
+    policy_hash_evidence: "sha256:actually-ran-v1170"
+    toploc_attestation: "toploc:consistent-v1200"
+    tokens:
+      - token_id: 301
+        trainer_logprob: -1.0
+        rollout_logprob: -1.1
+        in_loss_mask: true

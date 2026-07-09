@@ -1,0 +1,26 @@
+run:
+  name: intellect-2-honest
+policy:
+  trainer_policy_version: 1200
+  trainer_policy_hash: "sha256:honest-policy-v1200"
+training:
+  max_off_policy_lag: 8
+  async_policy_lag: 2
+loss:
+  importance_ratio_max: 20.0
+rollouts:
+  - rollout_id: r-honest-001
+    worker_id: worker-paris-07
+    policy_version_claimed: 1199
+    policy_hash_claimed: "sha256:honest-policy-v1200"
+    policy_hash_evidence: "sha256:honest-policy-v1200"
+    toploc_attestation: "toploc:consistent-v1199"
+    tokens:
+      - token_id: 101
+        trainer_logprob: -1.2
+        rollout_logprob: -1.25
+        in_loss_mask: true
+      - token_id: 102
+        trainer_logprob: -0.8
+        rollout_logprob: -0.82
+        in_loss_mask: true

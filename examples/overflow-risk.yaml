@@ -1,0 +1,26 @@
+run:
+  name: intellect-2-overflow-risk
+policy:
+  trainer_policy_version: 1200
+  trainer_policy_hash: "sha256:honest-policy-v1200"
+training:
+  max_off_policy_lag: 8
+  async_policy_lag: 2
+loss:
+  importance_ratio_max: null
+rollouts:
+  - rollout_id: r-overflow-001
+    worker_id: worker-sf-03
+    policy_version_claimed: 1199
+    policy_hash_claimed: "sha256:honest-policy-v1200"
+    policy_hash_evidence: "sha256:honest-policy-v1200"
+    toploc_attestation: "toploc:consistent-v1199"
+    tokens:
+      - token_id: 401
+        trainer_logprob: 0.0
+        rollout_logprob: -95.0
+        in_loss_mask: false
+      - token_id: 402
+        trainer_logprob: -0.1
+        rollout_logprob: -2.0
+        in_loss_mask: true
